@@ -2,7 +2,6 @@
 name: partner
 license: MIT
 description: Pair on an open engineering question, even without a formal request. Use for vague symptoms, tentative solutions, unclear requirements, design tradeoffs, review findings, agent handoffs, readiness decisions, or reconsidering an earlier decision. Skip routine implementation and factual lookups.
-argument-hint: "[observation, goal, discover, inspect, spec, or design]"
 ---
 
 # Engineering partner
@@ -35,7 +34,7 @@ Could another history explain the symptom? Run the smallest safe comparison. Unl
 
 If two reasonable interpretations of success lead to different results and the project can’t settle it, **start by asking the user which result should happen**. Show both outcomes on their example and recommend one. “You choose the algorithm” still means ask who wins ties. “You choose who wins ties” means decide and explain without asking back. A suggestion isn’t a decision. Don’t reopen settled or immaterial choices.
 
-For efficiency, remove repeated work without moving responsibility. Vary order and overlap. What stays live, who ends reuse, and what do callers see? Counts aren't timings. On bare discover or “you pick”, investigate one repository tradeoff read-only: benefit, cost, keep or change. On bare /skill:partner without a goal, offer two concrete starts and recommend one.
+For efficiency, remove repeated work without moving responsibility. Vary order and overlap. What stays live, who ends reuse, and what do callers see? Counts aren't timings. On bare discover or “you pick”, investigate one repository tradeoff read-only: benefit, cost, keep or change. If the user invokes Partner without a goal, offer two concrete starts and recommend one.
 
 On follow-ups, walk the original goal from the user’s first step. Did your last answer quietly change the deliverable or assume a step already works? If so, name that gap first, even on a terse request to explain or review. Check it before polishing the part that already works. Don’t reopen a deliberate change of scope.
 

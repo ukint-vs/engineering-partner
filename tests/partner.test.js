@@ -1,5 +1,23 @@
 import { expect, test } from "bun:test";
-import partner from "../omp.ts";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import opencode from "../opencode.mjs";
+import partner from "../pi.ts";
+
+test("session and OpenCode hooks preserve normal guidance without forcing inspection", async () => {
+	const hook = fileURLToPath(new URL("../skills/hooks/session-start.mjs", import.meta.url));
+	const result = JSON.parse(execFileSync("node", [hook], { encoding: "utf8" }));
+	const { hookEventName, additionalContext } = result.hookSpecificOutput;
+	expect(hookEventName).toBe("SessionStart");
+	expect(additionalContext).toContain("## Pairing");
+	expect(additionalContext).not.toContain("For this turn, inspect");
+
+	const transform = (await opencode.server())["experimental.chat.system.transform"];
+	const output = { system: ["Project instructions"] };
+	await transform({}, output);
+	await transform({}, output);
+	expect(output.system).toEqual(["Project instructions", additionalContext]);
+});
 
 test("Partner follows the active branch, not the previous chat or a subagent", async () => {
 	const hooks = new Map();
@@ -115,4 +133,12 @@ test("Partner follows the active branch, not the previous chat or a subagent", a
 	branch = on;
 	fire("session_start");
 	expect(prompt(base)).toEqual(combined);
+
+	// Pi has no OMP agent descriptor and sends the system prompt as a string.
+	delete ctx.agent;
+	branch = disabled;
+	fire("session_start");
+	expect(prompt("host")).toBeUndefined();
+	await command("on", ctx);
+	expect(prompt("host")).toBe(`host\n\n${combined[2]}`);
 });

@@ -1,13 +1,8 @@
-import { readFileSync } from "node:fs";
+import { checks, inspection, instructions } from "./skills/guidance.mjs";
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 
 const entryType = "state-machine-audit.partner";
 const usage = "/partner [on|off|status|discover [area]|inspect [proposal]|spec [goal]|design [goal]]";
-const [instructions, inspection] = readFileSync(new URL("./SKILL.md", import.meta.url), "utf8")
-	.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
-	.split(/^## On `inspect` only$/m).map(section => section.trim());
-const checks = instructions.match(/^## Review checks\r?\n([\s\S]*?)^## Pairing$/m)?.[1].trim();
-if (!inspection || !checks) throw new Error("Missing inspection or review checks in partner/SKILL.md");
 
 const proposal = "Partner review (read only). Check this proposal without acting on it:\n";
 const advice: Record<string, string> = {
@@ -25,7 +20,7 @@ export default function partner(pi: ExtensionAPI) {
 	}
 
 	function restore(_event: unknown, ctx: ExtensionContext) {
-		if (ctx.agent.kind !== "main") return;
+		if (ctx.agent && ctx.agent.kind !== "main") return;
 		const last = ctx.sessionManager.getBranch().findLast(
 			entry => entry.type === "custom" && entry.customType === entryType,
 		);
@@ -67,7 +62,7 @@ export default function partner(pi: ExtensionAPI) {
 	});
 
 	pi.on("before_agent_start", (event, ctx) => {
-		if (ctx.agent.kind !== "main") return;
+		if (ctx.agent && ctx.agent.kind !== "main") return;
 		// Match the delivered turn, not a pending flag: a queued review can outlive a toggle.
 		const reviewing = event.prompt === advice.inspect || event.prompt?.startsWith(proposal);
 		if (!enabled && !reviewing) return;
