@@ -1,7 +1,7 @@
 import { instructions } from "./skills/guidance.mjs";
 
 export default {
-  id: "engineering-partner",
+  id: "premise-partner",
   async server() {
     return {
       async "experimental.chat.system.transform"(_input, output) {

@@ -1,6 +1,6 @@
-# Engineering Partner
+# Premise Partner
 
-Partner helps a coding agent check whether a proposed fix solves the problem you actually have. Start with what you've noticed. You don't need to pick a workflow or write a detailed prompt.
+Premise Partner helps a coding agent check whether a proposed fix solves the problem you actually have. Start with what you've noticed. You don't need to pick a workflow or write a detailed prompt.
 
 > Our dashboard gets slower every time we add a widget. Should we cache the API response?
 
@@ -9,6 +9,8 @@ A useful first step is to check how many requests one page load makes. If ten wi
 Partner asks the agent to check the code, challenge a proposal with a concrete example when it matters, and leave settled decisions alone. It doesn't run a second agent, call a model itself, or keep its own conversation history.
 
 ## Choose one integration
+
+**Upgrading from Engineering Partner?** Remove the old integration before installing Premise Partner to avoid loading the guidance twice. The `partner` skill and `/partner` command haven't changed. If you keep your existing checkout, use its actual directory in the commands below.
 
 For **ordinary conversations**, use a native integration below. For **occasional use**, install the [portable skill](skills/partner/SKILL.md) instead. Don't install both in the same host: the agent could receive the guidance twice. Review code before trusting a plugin. Start a fresh session after installation.
 
@@ -26,18 +28,18 @@ These checks used isolated CLI profiles and local provider endpoints, not live m
 Clone this repository. For one session, run **one** of these commands from the project you're working on:
 
 ```sh
-omp -e /absolute/path/to/engineering-partner/pi.ts
-pi -e /absolute/path/to/engineering-partner/pi.ts
+omp -e /absolute/path/to/premise-partner/pi.ts
+pi -e /absolute/path/to/premise-partner/pi.ts
 ```
 
-Look for **Partner** in the status line. It's on by default. OMP limits the extension to the main agent. For persistent use, keep the checkout in a trusted location and choose the matching command:
+Look for **Premise Partner** in the status line. It's on by default. OMP limits the extension to the main agent. For persistent use, keep the checkout in a trusted location and choose the matching command:
 
 | Host | Install | Remove |
 | --- | --- | --- |
-| Oh My Pi | `omp plugin link /absolute/path/to/engineering-partner` | `omp plugin uninstall @ukint-vs/engineering-partner` |
-| Pi | `pi install /absolute/path/to/engineering-partner` | `pi remove /absolute/path/to/engineering-partner` |
+| Oh My Pi | `omp plugin link /absolute/path/to/premise-partner` | `omp plugin uninstall @ukint-vs/premise-partner` |
+| Pi | `pi install /absolute/path/to/premise-partner` | `pi remove /absolute/path/to/premise-partner` |
 
-If upgrading from `omp-engineering-partner`, remove the old link first. Restart after changing the installation.
+For an existing OMP link, uninstall the old package name (`@ukint-vs/engineering-partner` or `omp-engineering-partner`) before linking the new one. Restart after changing the installation.
 
 | Optional Pi / OMP command | Purpose |
 | --- | --- |
@@ -55,8 +57,8 @@ The last four commands request read-only advice for one turn, even when Partner 
 With Node.js on `PATH`, add the checkout as a local marketplace:
 
 ```sh
-claude plugin marketplace add /absolute/path/to/engineering-partner
-claude plugin install engineering-partner@engineering-partner
+claude plugin marketplace add /absolute/path/to/premise-partner
+claude plugin install premise-partner@premise-partner
 ```
 
 ### Codex
@@ -64,8 +66,8 @@ claude plugin install engineering-partner@engineering-partner
 With Node.js on `PATH`:
 
 ```sh
-codex plugin marketplace add /absolute/path/to/engineering-partner
-codex plugin add engineering-partner@engineering-partner
+codex plugin marketplace add /absolute/path/to/premise-partner
+codex plugin add premise-partner@premise-partner
 ```
 
 Open `/hooks`, review the [startup hook](skills/hooks/session-start.mjs) and trust it if you agree. **Installation alone doesn't activate an untrusted hook.** Start a new session. Both marketplaces use the repository root, not the `skills/` subdirectory.
@@ -75,7 +77,7 @@ Open `/hooks`, review the [startup hook](skills/hooks/session-start.mjs) and tru
 Add the checkout to the `plugin` array in `opencode.json`, keeping existing entries:
 
 ```json
-{ "plugin": ["/absolute/path/to/engineering-partner"] }
+{ "plugin": ["/absolute/path/to/premise-partner"] }
 ```
 
 This uses OpenCode's experimental system-prompt transform. Remove that entry to disable it.
@@ -83,7 +85,7 @@ This uses OpenCode's experimental system-prompt transform. Remove that entry to 
 ### Gemini CLI
 
 ```sh
-gemini extensions install /absolute/path/to/engineering-partner
+gemini extensions install /absolute/path/to/premise-partner
 ```
 
 Review the prompts. Ask Gemini to use the `partner` skill, or let it decide. This extension is not always on.
@@ -93,7 +95,7 @@ Review the prompts. Ask Gemini to use the `partner` skill, or let it decide. Thi
 With a GitHub CLI that supports `gh skill`, run this in the destination project. Replace `cursor` with `github-copilot`, `codex`, `claude-code` or another target from `gh skill install --help`.
 
 ```sh
-gh skill install ukint-vs/engineering-partner partner --agent cursor --scope project
+gh skill install ukint-vs/premise-partner partner --agent cursor --scope project
 ```
 
 Alternatively, copy [skills/partner/](skills/partner/) into the host's skills directory and retain the [MIT license](LICENSE). For example, use `.agents/skills/partner/SKILL.md` for Codex or `.claude/skills/partner/SKILL.md` for Claude Code. Invoke `$partner` in Codex or `/partner` in Claude Code with a question. Selection without an explicit request depends on the host.

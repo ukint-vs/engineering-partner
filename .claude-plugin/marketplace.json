@@ -1,8 +1,8 @@
 {
-  "name": "engineering-partner",
+  "name": "premise-partner",
   "description": "Engineering pair-programming guidance for scoping, review, and verification.",
   "owner": { "name": "Partner contributors" },
   "plugins": [
-    { "name": "engineering-partner", "source": "./skills" }
+    { "name": "premise-partner", "source": "./skills" }
   ]
 }

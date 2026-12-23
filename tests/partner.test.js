@@ -39,9 +39,9 @@ test("Partner follows the active branch, not the previous chat or a subagent", a
 	const fire = (event, systemPrompt, prompt) => hooks.get(event)({ systemPrompt, prompt }, ctx);
 	const prompt = (base, text = "Hello") => fire("before_agent_start", base, text)?.systemPrompt;
 	fire("session_start");
-	expect(status).toBe("Partner");
+	expect(status).toBe("Premise Partner");
 	const initial = prompt("base");
-	expect(initial).toStartWith("base\n\n# Engineering partner");
+	expect(initial).toStartWith("base\n\n# Premise Partner");
 	expect(messages).toEqual([]);
 	expect(branch).toEqual([]);
 	await command("off", ctx);
@@ -83,12 +83,12 @@ test("Partner follows the active branch, not the previous chat or a subagent", a
 	await command("status", ctx);
 	await command("typo", ctx);
 	expect(messages).toEqual([]);
-	expect(status).toBe("Partner");
+	expect(status).toBe("Premise Partner");
 	const on = branch.slice();
 	const base = ["host", "other extension"];
 	const combined = prompt(base);
 	expect(combined.slice(0, 2)).toEqual(base);
-	expect(combined[2]).toStartWith("# Engineering partner");
+	expect(combined[2]).toStartWith("# Premise Partner");
 	expect(combined[2]).not.toContain(inspection.split("\n\n")[0]);
 	const proposal = "Remove the queue.\nKeep retries.";
 	await command(`inspect ${proposal}`, ctx);
@@ -124,7 +124,7 @@ test("Partner follows the active branch, not the previous chat or a subagent", a
 	expect(status).toBeUndefined();
 	branch = [];
 	fire("session_switch");
-	expect(status).toBe("Partner");
+	expect(status).toBe("Premise Partner");
 	expect(prompt("base")).toEqual(initial);
 	branch = disabled;
 	fire("session_start");

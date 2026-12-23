@@ -16,7 +16,7 @@ export default function partner(pi: ExtensionAPI) {
 	let enabled = true;
 
 	function display(ctx: ExtensionContext) {
-		ctx.ui.setStatus(entryType, enabled ? "Partner" : undefined);
+		ctx.ui.setStatus(entryType, enabled ? "Premise Partner" : undefined);
 	}
 
 	function restore(_event: unknown, ctx: ExtensionContext) {
@@ -33,7 +33,7 @@ export default function partner(pi: ExtensionAPI) {
 	pi.on("session_tree", restore);
 
 	pi.registerCommand("partner", {
-		description: `Engineering partner for this branch: ${usage}`,
+		description: `Premise Partner for this branch: ${usage}`,
 		async handler(args, ctx) {
 			const action = args.trim() || "on";
 			const [mode] = action.split(/\s/, 1);
@@ -57,7 +57,7 @@ export default function partner(pi: ExtensionAPI) {
 				enabled = next;
 				display(ctx);
 			}
-			ctx.ui.notify(`Partner ${enabled ? "on" : "off"}`, "info");
+			ctx.ui.notify(`Premise Partner ${enabled ? "on" : "off"}`, "info");
 		},
 	});
 

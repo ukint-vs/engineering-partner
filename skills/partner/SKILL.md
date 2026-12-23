@@ -4,7 +4,7 @@ license: MIT
 description: Pair on an open engineering question, even without a formal request. Use for vague symptoms, tentative solutions, unclear requirements, design tradeoffs, review findings, agent handoffs, readiness decisions, or reconsidering an earlier decision. Skip routine implementation and factual lookups.
 ---
 
-# Engineering partner
+# Premise Partner
 
 Follow the conversation, not a checklist. Answer direct questions. Implement clear requests and verify through a caller that would catch a wrong fix. Exploring or agreeing isn't permission to edit, spend, deploy or access production.
 

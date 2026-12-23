@@ -1,8 +1,8 @@
 {
-  "name": "engineering-partner",
-  "version": "1.4.0",
+  "name": "premise-partner",
+  "version": "1.4.1",
   "description": "Engineering pair-programming guidance for scoping, review, and verification.",
   "author": { "name": "Partner contributors" },
-  "repository": "https://github.com/ukint-vs/engineering-partner",
+  "repository": "https://github.com/ukint-vs/premise-partner",
   "license": "MIT"
 }

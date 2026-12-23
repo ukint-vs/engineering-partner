@@ -1,9 +1,9 @@
 {
-  "name": "@ukint-vs/engineering-partner",
-  "version": "1.4.0",
+  "name": "@ukint-vs/premise-partner",
+  "version": "1.4.1",
   "license": "MIT",
-  "repository": "github:ukint-vs/engineering-partner",
-  "description": "A portable engineering companion for investigating symptoms, checking proposals and making decisions with a coding agent.",
+  "repository": "github:ukint-vs/premise-partner",
+  "description": "An engineering companion for coding agents that challenges assumptions, checks proposals against evidence, and keeps the original goal in focus.",
   "keywords": ["pi-package", "oh-my-pi", "omp", "agent-skills", "code-review"],
   "exports": { "./server": "./opencode.mjs" },
   "files": ["skills/partner/SKILL.md", "skills/guidance.mjs", "pi.ts", "opencode.mjs", "gemini-extension.json"],
