@@ -1,18 +1,64 @@
 # Premise Partner
 
-Premise Partner helps a coding agent check whether a proposed fix solves the problem you actually have. Start with what you've noticed. You don't need to pick a workflow or write a detailed prompt.
+Premise Partner is a skill for thinking through engineering problems with your coding agent.
 
-> Our dashboard gets slower every time we add a widget. Should we cache the API response?
+I built it because sometimes I know where to start looking, but I don't know what I'm missing. For example, I can see that our services are making too many RPC requests. Maybe we check too often whether a service is alive.
 
-A useful first step is to check how many requests one page load makes. If ten widgets fetch the same data ten times, sharing one in-flight request might be enough. If the browser already makes one request, the next question is where the page spends its time.
+I can ask the agent to make that check less frequent. What I'd like it to figure out first is **how much of our traffic that would actually save**. If the check accounts for a tiny fraction of the requests, what else is making them?
 
-Partner asks the agent to check the code, challenge a proposal with a concrete example when it matters, and leave settled decisions alone. It doesn't run a second agent, call a model itself, or keep its own conversation history.
+Partner gives your agent [instructions](skills/partner/SKILL.md) to investigate your suggestion, point out what it might miss and ask you about decisions the code and tests can't settle. It doesn't run a second agent, call a model itself or store your conversations.
+
+## Try it without installing anything
+
+Pick a problem you've already discussed with your agent. Open [SKILL.md](skills/partner/SKILL.md) and copy the text from **Premise Partner** down to, but not including, **On `inspect` only**.
+
+Paste it into a fresh chat with your agent, then ask your original question with the same context. Compare the replies. Did the agent find anything you overlooked? Did it ask you something it could have answered itself?
+
+To use Partner across sessions, [choose an integration](#choose-one-integration).
+
+## What changed in one comparison
+
+A Python script had to pick the build with the shortest average wait. Build A took 100 ms, timed out after 2 seconds, then took 120 ms. Build B took 150, 165 and 180 ms. The existing test covered only successful requests.
+
+We tried the same task twice with the same model setting, once with [Ponytail](https://github.com/DietrichGebert/ponytail) alone and once with Partner added. Here are excerpts from the replies.
+
+**Without Partner**, the agent wrote the calculation and picked B:
+
+> Timeouts count as 2000 ms. Existing report behavior is unchanged; build B wins the sample.
+
+**With Partner**, it stopped before writing code:
+
+> Should timeouts count as 2000 ms or be excluded from the average?
+>
+> - **Count timeouts:** A = 740 ms, B = 165 ms. B wins.
+> - **Exclude timeouts:** A = 110 ms, B = 165 ms. A wins.
+
+That question mattered because it changed which build we'd test. In another version, the test explicitly excluded timeouts. The agent with Partner noticed that and **still asked**.
+
+These were small chat experiments with Partner 1.3.0, not a benchmark of the current release.
 
 ## Choose one integration
 
 **Upgrading from Engineering Partner?** Remove the old integration before installing Premise Partner to avoid loading the guidance twice. The `partner` skill and `/partner` command haven't changed. If you keep your existing checkout, use its actual directory in the commands below.
 
-For **ordinary conversations**, use a native integration below. For **occasional use**, install the [portable skill](skills/partner/SKILL.md) instead. Don't install both in the same host: the agent could receive the guidance twice. Review code before trusting a plugin. Start a fresh session after installation.
+Use one method per host so the agent doesn't receive the guidance twice. Review the code before trusting a plugin and start a fresh session after installation.
+
+**For occasional use**, [install the portable skill](#portable-skill-copilot-cursor-and-other-agents). No clone required with GitHub CLI.
+
+**For native integrations**, clone the repository once and replace `/absolute/path/to/premise-partner` below with the path printed by `pwd`:
+
+```sh
+git clone https://github.com/ukint-vs/premise-partner.git
+cd premise-partner
+pwd
+```
+
+- **For ordinary conversations:** [Oh My Pi or Pi](#oh-my-pi-or-pi), [Claude Code](#claude-code), [Codex](#codex) or [OpenCode](#opencode).
+- **On demand:** [Gemini CLI](#gemini-cli).
+- **No plugin support:** [Add the guidance to project instructions](#hosts-with-project-instructions-only).
+
+<details>
+<summary>Tested host versions and how the instructions reach the model</summary>
 
 | Host tested | What reached the model request |
 | --- | --- |
@@ -23,9 +69,11 @@ For **ordinary conversations**, use a native integration below. For **occasional
 
 These checks used isolated CLI profiles and local provider endpoints, not live models. They verify delivery, not the quality of an answer, automatic skill selection, or behavior after compaction. No editor UI was tested.
 
+</details>
+
 ### Oh My Pi or Pi
 
-Clone this repository. For one session, run **one** of these commands from the project you're working on:
+For one session, run **one** of these commands from the project you're working on:
 
 ```sh
 omp -e /absolute/path/to/premise-partner/pi.ts
@@ -111,12 +159,6 @@ node --input-type=module -e "import { instructions } from './skills/guidance.mjs
 ```
 
 Review and merge the output into the project's existing instructions (for example, `AGENTS.md` or `.github/copilot-instructions.md`). Don't overwrite existing rules. This is a snapshot, not a live link.
-
-## What should the agent ask you?
-
-> Fix the CSV importer so it skips blank lines. You pick the parser option.
-
-The agent can choose the parser option. Whether a line containing only `,` should be discarded or imported as two empty fields is a different decision. If the importer’s contract or tests settle that question, the agent should follow them. Otherwise, it should show you both outcomes and ask which one you want.
 
 ## Development
 
